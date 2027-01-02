@@ -12,13 +12,13 @@ class TestRadiation:
 
     def setup_class(self) -> None:
         """Create Radiation instance."""
-        self.radiation: Radiation = Radiation()  # pyright: ignore[reportUninitializedInstanceVariable]
-        self.metrology_areas: list[MetrologyArea] = self.radiation.metrology_areas()  # pyright: ignore[reportUninitializedInstanceVariable]
+        self.radiation: Radiation = Radiation()  # pyrefly: ignore[implicitly-defined-attribute]
+        self.metrology_areas: list[MetrologyArea] = self.radiation.metrology_areas()  # pyrefly: ignore[implicitly-defined-attribute]
         assert len(self.metrology_areas) == 1
-        self.branches: list[Branch] = self.radiation.branches(self.metrology_areas[0])  # pyright: ignore[reportUninitializedInstanceVariable]
+        self.branches: list[Branch] = self.radiation.branches(self.metrology_areas[0])  # pyrefly: ignore[implicitly-defined-attribute]
 
         p: Physics = Physics()
-        self.physics_branches: list[Branch] = [b for a in p.metrology_areas() for b in p.branches(a)]  # pyright: ignore[reportUninitializedInstanceVariable]
+        self.physics_branches: list[Branch] = [b for a in p.metrology_areas() for b in p.branches(a)]  # pyrefly: ignore[implicitly-defined-attribute]
         assert len(self.physics_branches) == 32
 
     def test_branches(self) -> None:
@@ -332,13 +332,13 @@ class TestAsyncRadiation:
 
     def setup_class(self) -> None:
         """Create AsyncRadiation instance."""
-        self.radiation: AsyncRadiation = AsyncRadiation()  # pyright: ignore[reportUninitializedInstanceVariable]
-        self.metrology_areas: list[MetrologyArea] = asyncio.run(self.radiation.metrology_areas())  # pyright: ignore[reportUninitializedInstanceVariable]
+        self.radiation: AsyncRadiation = AsyncRadiation()  # pyrefly: ignore[implicitly-defined-attribute]
+        self.metrology_areas: list[MetrologyArea] = asyncio.run(self.radiation.metrology_areas())  # pyrefly: ignore[implicitly-defined-attribute]
         assert len(self.metrology_areas) == 1
-        self.branches: list[Branch] = asyncio.run(self.radiation.branches(self.metrology_areas[0]))  # pyright: ignore[reportUninitializedInstanceVariable]
+        self.branches: list[Branch] = asyncio.run(self.radiation.branches(self.metrology_areas[0]))  # pyrefly: ignore[implicitly-defined-attribute]
 
         p: AsyncPhysics = AsyncPhysics()
-        self.physics_branches: list[Branch] = [  # pyright: ignore[reportUninitializedInstanceVariable]
+        self.physics_branches: list[Branch] = [  # pyrefly: ignore[implicitly-defined-attribute]
             b for a in asyncio.run(p.metrology_areas()) for b in asyncio.run(p.branches(a))
         ]
         assert len(self.physics_branches) == 32

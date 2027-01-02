@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 def test_to_label_raises() -> None:
     """Test to_label() for an invalid object."""
     with pytest.raises(AttributeError):
-        _ = to_label(8)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType]
+        _ = to_label(8)  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
 
 
 @pytest.mark.parametrize(
@@ -33,14 +33,14 @@ def test_to_label(obj: str | ReferenceData, expected: str) -> None:
 def test_to_physics_code_raises() -> None:
     """Test to_physics_code() for an invalid object."""
     with pytest.raises(AttributeError):
-        _ = to_physics_code(None)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType]
+        _ = to_physics_code(None)  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
 
 
 @pytest.mark.parametrize(
     ("obj", "expected"),
     [
         ("any string", "any string"),
-        (Service(id=0, label="", value="", branch=None, physics_code="1"), "1"),  # type: ignore[arg-type] # pyright: ignore[reportArgumentType]
+        (Service(id=0, label="", value="", branch=None, physics_code="1"), "1"),  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
     ],
 )
 def test_to_physics_code(obj: str | Service, expected: str) -> None:
@@ -51,9 +51,9 @@ def test_to_physics_code(obj: str | Service, expected: str) -> None:
 def test_to_countries_raises() -> None:
     """Test to_countries() for an invalid object."""
     with pytest.raises(TypeError):
-        _ = to_countries(None)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType]
+        _ = to_countries(None)  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
     with pytest.raises(AttributeError):
-        _ = to_countries([1, 2])  # type: ignore[list-item] # pyright: ignore[reportArgumentType]
+        _ = to_countries([1, 2])  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
 
 
 @pytest.mark.parametrize(

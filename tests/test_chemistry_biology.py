@@ -11,7 +11,7 @@ class TestChemBio:
 
     def setup_class(self) -> None:
         """Create ChemistryBiology instance."""
-        self.chem_bio: ChemistryBiology = ChemistryBiology()  # pyright: ignore[reportUninitializedInstanceVariable]
+        self.chem_bio: ChemistryBiology = ChemistryBiology()  # pyrefly: ignore[implicitly-defined-attribute]
 
     def test_analytes(self) -> None:
         """Test ChemistryBiology.analytes()."""
@@ -230,7 +230,7 @@ class TestAsyncChemBio:
 
     def setup_class(self) -> None:
         """Create AsyncChemistryBiology instance."""
-        self.chem_bio: AsyncChemistryBiology = AsyncChemistryBiology()  # pyright: ignore[reportUninitializedInstanceVariable]
+        self.chem_bio: AsyncChemistryBiology = AsyncChemistryBiology()  # pyrefly: ignore[implicitly-defined-attribute]
 
     @pytest.mark.asyncio
     async def test_analytes(self) -> None:

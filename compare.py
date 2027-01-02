@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 try:
-    from annotationlib import get_annotations
+    from annotationlib import get_annotations  # ty: ignore[import-not-found]
 except ModuleNotFoundError:
     msg = "Requires the annotationlib module which was added in Python 3.14"
     raise ModuleNotFoundError(msg) from None

@@ -153,7 +153,7 @@ async def _async_request(
         try:
             writer.write(request)
             await writer.drain()
-            response = HTTPResponse(_MockSocket(await reader.read()))  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
+            response = HTTPResponse(_MockSocket(await reader.read()))  # pyrefly: ignore[bad-argument-type]  # ty: ignore[invalid-argument-type]
             response.url = url
             response.begin()
             return Response(response)
@@ -256,7 +256,7 @@ class KCDB:
         self._timeout: float | None
         self.timeout = timeout
 
-    def __repr__(self) -> str:  # pyright: ignore[reportImplicitOverride]
+    def __repr__(self) -> str:  # ty: ignore[missing-override-decorator]
         """Return the object representation."""
         return f"{self.__class__.__name__}(code={self.DOMAIN.code!r}, name={self.DOMAIN.name!r})"
 

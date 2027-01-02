@@ -67,7 +67,7 @@ class Domain:
     name: str
 
 
-@dataclass(frozen=True, order=True)
+@dataclass(frozen=True)
 class ReferenceData:
     """Base class for reference data.
 
@@ -266,7 +266,7 @@ class ResultAggregation:
         self.name = kwargs.get("name") or ""
         self.values = kwargs.get("values", [])
 
-    def __repr__(self) -> str:  # pyright: ignore[reportImplicitOverride]
+    def __repr__(self) -> str:  # ty: ignore[missing-override-decorator]
         """Return the object representation."""
         return f"ResultAggregation(name={self.name!r}, len(values)={len(self.values)})"
 
@@ -287,7 +287,7 @@ class ResultEquation:
         self.equation = kwargs.get("equation") or ""
         self.equation_comment = kwargs.get("equationComment") or ""
 
-    def __repr__(self) -> str:  # pyright: ignore[reportImplicitOverride]
+    def __repr__(self) -> str:  # ty: ignore[missing-override-decorator]
         """Return the object representation."""
         return f"ResultEquation(equation={self.equation!r}, equation_comment={self.equation_comment!r})"
 
@@ -317,7 +317,7 @@ class ResultFilter:
         self.name = kwargs.get("name") or ""
         self.order = kwargs["order"]
 
-    def __repr__(self) -> str:  # pyright: ignore[reportImplicitOverride]
+    def __repr__(self) -> str:  # ty: ignore[missing-override-decorator]
         """Return the object representation."""
         return (
             f"ResultFilter(code={self.code!r}, count={self.count}, "
@@ -341,7 +341,7 @@ class ResultParam:
         self.parameter_name = kwargs.get("parameterName") or ""
         self.parameter_value = kwargs.get("parameterValue") or ""
 
-    def __repr__(self) -> str:  # pyright: ignore[reportImplicitOverride]
+    def __repr__(self) -> str:  # ty: ignore[missing-override-decorator]
         """Return the object representation."""
         return f"ResultParam(parameter_name={self.parameter_name!r}, parameter_value={self.parameter_value!r})"
 
@@ -371,7 +371,7 @@ class ResultTable:
         self.table_comment = kwargs.get("tableComment") or ""
         self.table_contents = kwargs.get("tableContents") or ""
 
-    def __repr__(self) -> str:  # pyright: ignore[reportImplicitOverride]
+    def __repr__(self) -> str:  # ty: ignore[missing-override-decorator]
         """Return the object representation."""
         return (
             f"ResultTable(table_rows={self.table_rows}, table_cols={self.table_cols}, "
@@ -398,7 +398,7 @@ class ResultUnit:
         self.unit = kwargs.get("unit") or ""
         self.upper_limit = kwargs.get("upperLimit")
 
-    def __repr__(self) -> str:  # pyright: ignore[reportImplicitOverride]
+    def __repr__(self) -> str:  # ty: ignore[missing-override-decorator]
         """Return the object representation."""
         return f"ResultUnit(lower_limit={self.lower_limit}, unit={self.unit!r}, upper_limit={self.upper_limit})"
 
@@ -431,7 +431,7 @@ class Results:
         self.total_pages = kwargs["totalPages"]
         self.version_api_kcdb = kwargs.get("versionApiKcdb") or ""
 
-    def __repr__(self) -> str:  # pyright: ignore[reportImplicitOverride]
+    def __repr__(self) -> str:  # ty: ignore[missing-override-decorator]
         """Return the object representation."""
         return (
             f"number_of_elements={self.number_of_elements}, "
@@ -639,7 +639,7 @@ class ResultChemistryBiology(ResultCommon):
         k = kwargs.get("uncertaintyConvention")
         self.uncertainty_convention = UncertaintyConvention(k) if k else None
 
-    def __repr__(self) -> str:  # pyright: ignore[reportImplicitOverride]
+    def __repr__(self) -> str:  # ty: ignore[missing-override-decorator]
         """Return the object representation."""
         return f"ResultChemistryBiology(id={self.id}, nmi_code={self.nmi_code!r}, rmo={self.rmo!r})"
 
@@ -688,7 +688,7 @@ class ResultPhysics(ResultCommon):
         self.service_value = kwargs.get("serviceValue") or ""
         self.sub_service_value = kwargs.get("subServiceValue") or ""
 
-    def __repr__(self) -> str:  # pyright: ignore[reportImplicitOverride]
+    def __repr__(self) -> str:  # ty: ignore[missing-override-decorator]
         """Return the object representation."""
         return f"ResultPhysics(id={self.id}, nmi_code={self.nmi_code!r}, rmo={self.rmo!r})"
 
@@ -741,7 +741,7 @@ class ResultRadiation(ResultCommon):
         self.reference_standard = kwargs.get("referenceStandard") or ""
         self.source_value = kwargs.get("sourceValue") or ""
 
-    def __repr__(self) -> str:  # pyright: ignore[reportImplicitOverride]
+    def __repr__(self) -> str:  # ty: ignore[missing-override-decorator]
         """Return the object representation."""
         return f"ResultRadiation(id={self.id}, nmi_code={self.nmi_code!r}, rmo={self.rmo!r})"
 
@@ -760,7 +760,7 @@ class ResultsChemistryBiology(Results):
         super().__init__(kwargs)
         self.data = [ResultChemistryBiology(d) for d in kwargs.get("data", [])]
 
-    def __repr__(self) -> str:  # pyright: ignore[reportImplicitOverride]
+    def __repr__(self) -> str:  # ty: ignore[missing-override-decorator]
         """Return the object representation."""
         return f"ResultsChemistryBiology({super().__repr__()})"
 
@@ -779,7 +779,7 @@ class ResultsPhysics(Results):
         super().__init__(kwargs)
         self.data = [ResultPhysics(d) for d in kwargs.get("data", [])]
 
-    def __repr__(self) -> str:  # pyright: ignore[reportImplicitOverride]
+    def __repr__(self) -> str:  # ty: ignore[missing-override-decorator]
         """Return the object representation."""
         return f"ResultsPhysics({super().__repr__()})"
 
@@ -804,7 +804,7 @@ class ResultsQuickSearch(Results):
         self.data = kwargs.get("data", [])
         self.filters_list = [ResultFilter(d) for d in kwargs.get("filtersList", [])]
 
-    def __repr__(self) -> str:  # pyright: ignore[reportImplicitOverride]
+    def __repr__(self) -> str:  # ty: ignore[missing-override-decorator]
         """Return the object representation."""
         return (
             f"ResultsQuickSearch({super().__repr__()}, "
@@ -827,6 +827,6 @@ class ResultsRadiation(Results):
         super().__init__(kwargs)
         self.data = [ResultRadiation(d) for d in kwargs.get("data", [])]
 
-    def __repr__(self) -> str:  # pyright: ignore[reportImplicitOverride]
+    def __repr__(self) -> str:  # ty: ignore[missing-override-decorator]
         """Return the object representation."""
         return f"ResultsRadiation({super().__repr__()})"

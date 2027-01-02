@@ -12,8 +12,8 @@ class TestPhysics:
 
     def setup_class(self) -> None:
         """Create Physics instance."""
-        self.physics: Physics = Physics()  # pyright: ignore[reportUninitializedInstanceVariable]
-        self.metrology_areas: list[MetrologyArea] = self.physics.metrology_areas()  # pyright: ignore[reportUninitializedInstanceVariable]
+        self.physics: Physics = Physics()  # pyrefly: ignore[implicitly-defined-attribute]
+        self.metrology_areas: list[MetrologyArea] = self.physics.metrology_areas()  # pyrefly: ignore[implicitly-defined-attribute]
 
     def test_branches(self) -> None:
         """Test Physics.branches()."""
@@ -271,8 +271,8 @@ class TestAsyncPhysics:
 
     def setup_class(self) -> None:
         """Create AsyncPhysics instance."""
-        self.physics: AsyncPhysics = AsyncPhysics()  # pyright: ignore[reportUninitializedInstanceVariable]
-        self.metrology_areas: list[MetrologyArea] = asyncio.run(self.physics.metrology_areas())  # pyright: ignore[reportUninitializedInstanceVariable]
+        self.physics: AsyncPhysics = AsyncPhysics()  # pyrefly: ignore[implicitly-defined-attribute]
+        self.metrology_areas: list[MetrologyArea] = asyncio.run(self.physics.metrology_areas())  # pyrefly: ignore[implicitly-defined-attribute]
 
     @pytest.mark.asyncio
     async def test_branches(self) -> None:

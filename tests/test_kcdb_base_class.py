@@ -20,7 +20,7 @@ class TestSyncKCDB:
 
     def setup_class(self) -> None:
         """Create KCDB instance."""
-        self.kcdb: SyncKCDB = SyncKCDB()  # pyright: ignore[reportUninitializedInstanceVariable]
+        self.kcdb: SyncKCDB = SyncKCDB()  # pyrefly: ignore[implicitly-defined-attribute]
 
     def test_countries(self) -> None:
         """Test KCDB.countries()."""
@@ -148,7 +148,7 @@ class TestSyncKCDB:
 
         # Making the timeout value be very small causes a urllib.error.URLError
         # instead of a TimeoutError
-        self.kcdb.timeout = 0.01  # type: ignore[unreachable]
+        self.kcdb.timeout = 0.01
         with pytest.raises(TimeoutError, match=r"No reply from KCDB server after 0.01 seconds"):
             _ = self.kcdb.quick_search()
 
@@ -160,7 +160,7 @@ class TestAsyncKCDB:
 
     def setup_class(self) -> None:
         """Create KCDB instance."""
-        self.kcdb: AsyncKCDB = AsyncKCDB()  # pyright: ignore[reportUninitializedInstanceVariable]
+        self.kcdb: AsyncKCDB = AsyncKCDB()  # pyrefly: ignore[implicitly-defined-attribute]
 
     @pytest.mark.asyncio
     async def test_countries(self) -> None:
@@ -296,7 +296,7 @@ class TestAsyncKCDB:
 
         # Making the timeout value be very small causes a urllib.error.URLError
         # instead of a TimeoutError
-        self.kcdb.timeout = 0.01  # type: ignore[unreachable]
+        self.kcdb.timeout = 0.01
         with pytest.raises(TimeoutError, match=r"No reply from KCDB server after 0.01 seconds"):
             _ = await self.kcdb.quick_search()
 
