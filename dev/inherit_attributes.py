@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, cast, override
+from typing import TYPE_CHECKING, cast
 
-from griffe import Class, DocstringSectionKind, Extension
+from griffe import Class, DocstringSectionKind, Extension  # pyrefly: ignore[implicit-reexport]
 
 if TYPE_CHECKING:
     from typing import Any
 
-    from griffe import DocstringAttribute, GriffeLoader, Module, Object
+    from griffe import DocstringAttribute, GriffeLoader, Module, Object  # pyrefly: ignore[implicit-reexport]
 
 
 def _inherit_attributes(obj: Object) -> None:  # noqa: C901
@@ -41,7 +41,6 @@ def _sorter(a: DocstringAttribute) -> str:
 class InheritAttributes(Extension):
     """Custom mkdocs extension to inherit the `Attributes:` section of the base class."""
 
-    @override
-    def on_package(self, *, pkg: Module, loader: GriffeLoader, **kwargs: Any) -> None:
+    def on_package(self, *, pkg: Module, loader: GriffeLoader, **kwargs: Any) -> None:  # pyrefly: ignore[unused-parameter]  # ty: ignore[missing-override-decorator]  # noqa: ANN401, ARG002
         """Inherit the Attributes section from parent classes after the whole package is loaded."""
         return _inherit_attributes(pkg)
